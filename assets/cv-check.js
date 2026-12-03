@@ -25,7 +25,8 @@
     await loadScript(LIBS.pdf);
     const lib = window.pdfjsLib;
     lib.GlobalWorkerOptions.workerSrc = LIBS.pdfWorker;
-    const doc = await lib.getDocument({ data: buf }).promise;
+    const base = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/';
+    const doc = await lib.getDocument({ data: buf, cMapUrl: base + 'cmaps/', cMapPacked: true, standardFontDataUrl: base + 'standard_fonts/' }).promise;
     let text = '';
     for (let p = 1; p <= doc.numPages; p++) {
       const page = await doc.getPage(p);
@@ -59,9 +60,10 @@
     setStatus('Reading your CV…');
     try {
       const buf = await f.arrayBuffer();
+      const head = new TextDecoder().decode(new Uint8Array(buf.slice(0, 5)));
       let r;
-      if (name.endsWith('.pdf') || f.type === 'application/pdf') r = await pdfText(buf);
-      else if (name.endsWith('.docx')) r = await docxText(buf);
+      if (name.endsWith('.pdf') || f.type === 'application/pdf' || head.startsWith('%PDF')) r = await pdfText(buf);
+      else if (name.endsWith('.docx') || /wordprocessingml/.test(f.type) || head.startsWith('PK')) r = await docxText(buf);
       else if (name.endsWith('.txt')) r = { text: new TextDecoder().decode(buf), pages: null };
       else return setStatus('Please choose a PDF or Word (.docx) file.', true);
       analyse(r.text, r.pages, f.name);
@@ -104,7 +106,7 @@
     const text = raw.replace(/ /g, ' ').replace(/[ \t]+/g, ' ');
     const words = (text.match(/[A-Za-z][A-Za-z'’-]*/g) || []).length;
     if (words < 40) {
-      return setStatus('We could only find a few words in that file. It may be a scanned image. Please paste your CV text below, or send it to us on WhatsApp for a free review.', true);
+      return setStatus('This file looks like a scan or photo of a CV, so there is no text for us to read. Please upload the original Word or PDF file you typed it in, paste your CV text below, or send it to us on WhatsApp for a free review.', true);
     }
     setStatus('');
     const lines = text.split(/\n+/).map(l => l.trim()).filter(Boolean);
