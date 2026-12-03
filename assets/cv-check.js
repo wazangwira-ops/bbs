@@ -8,8 +8,11 @@
   const LIBS = {
     pdf: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
     pdfWorker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
-    docx: 'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js'
+    docx: 'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js',
+    ocr: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js'
   };
+  const MAX_OCR_PAGES = 4;
+  const wordCount = t => (t.match(/[A-Za-z][A-Za-z'’-]*/g) || []).length;
   const loaded = {};
   const loadScript = src => loaded[src] || (loaded[src] = new Promise((ok, fail) => {
     const s = document.createElement('script');
@@ -43,7 +46,41 @@
       }
       text += '\n\n';
     }
-    return { text, pages: doc.numPages };
+    return { text, pages: doc.numPages, doc };
+  }
+
+  /* text drawn as pictures (scans, photos, Word "bitmap text" PDFs): read it with OCR on this device */
+  async function ocrImages(sources) {
+    await loadScript(LIBS.ocr);
+    let i = 0;
+    const show = pct => setStatus(`Reading the text in your CV… page ${i + 1} of ${sources.length} (${pct}%). This can take up to a minute.`);
+    const worker = await window.Tesseract.createWorker('eng', 1, {
+      logger: m => { if (m.status === 'recognizing text') show(Math.round(m.progress * 100)); }
+    });
+    let text = '';
+    try {
+      for (; i < sources.length; i++) {
+        show(0);
+        const src = typeof sources[i] === 'function' ? await sources[i]() : sources[i];
+        const { data } = await worker.recognize(src);
+        text += data.text + '\n\n';
+      }
+    } finally { await worker.terminate(); }
+    return text;
+  }
+  function pdfPageImages(doc) {
+    const n = Math.min(doc.numPages, MAX_OCR_PAGES), list = [];
+    for (let p = 1; p <= n; p++) list.push(async () => {
+      const page = await doc.getPage(p);
+      const vp = page.getViewport({ scale: 2 });
+      const c = document.createElement('canvas');
+      c.width = vp.width; c.height = vp.height;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+      await page.render({ canvasContext: ctx, viewport: vp }).promise;
+      return c;
+    });
+    return list;
   }
   async function docxText(buf) {
     await loadScript(LIBS.docx);
@@ -54,15 +91,19 @@
   async function handleFile(f) {
     if (!f) return;
     const name = f.name.toLowerCase();
-    if (f.size > 5 * 1024 * 1024) return setStatus('That file is over 5 MB. Please use a smaller PDF or Word file.', true);
-    if (/\.(jpe?g|png|heic|webp)$/.test(name)) return setStatus('That looks like a photo. Please use a PDF or Word file, or paste your CV text below.', true);
+    if (f.size > 20 * 1024 * 1024) return setStatus('That file is over 20 MB. Please use a smaller PDF or Word file.', true);
+    if (/\.(heic|heif)$/.test(name)) return setStatus('iPhone HEIC photos can\'t be read here. Please use a PDF, Word file or JPG, or paste your CV text below.', true);
     if (/\.doc$/.test(name)) return setStatus('Older Word (.doc) files can\'t be read here. Save it as PDF or .docx, or paste the text below.', true);
     setStatus('Reading your CV…');
     try {
       const buf = await f.arrayBuffer();
       const head = new TextDecoder().decode(new Uint8Array(buf.slice(0, 5)));
       let r;
-      if (name.endsWith('.pdf') || f.type === 'application/pdf' || head.startsWith('%PDF')) r = await pdfText(buf);
+      if (name.endsWith('.pdf') || f.type === 'application/pdf' || head.startsWith('%PDF')) {
+        r = await pdfText(buf);
+        if (wordCount(r.text) < 40) r.text = await ocrImages(pdfPageImages(r.doc));
+      }
+      else if (/^image\/(jpeg|png|webp)$/.test(f.type) || /\.(jpe?g|png|webp)$/.test(name)) r = { text: await ocrImages([f]), pages: 1 };
       else if (name.endsWith('.docx') || /wordprocessingml/.test(f.type) || head.startsWith('PK')) r = await docxText(buf);
       else if (name.endsWith('.txt')) r = { text: new TextDecoder().decode(buf), pages: null };
       else return setStatus('Please choose a PDF or Word (.docx) file.', true);
@@ -104,9 +145,9 @@
 
   function analyse(raw, pages, fileName) {
     const text = raw.replace(/ /g, ' ').replace(/[ \t]+/g, ' ');
-    const words = (text.match(/[A-Za-z][A-Za-z'’-]*/g) || []).length;
+    const words = wordCount(text);
     if (words < 40) {
-      return setStatus('This file looks like a scan or photo of a CV, so there is no text for us to read. Please upload the original Word or PDF file you typed it in, paste your CV text below, or send it to us on WhatsApp for a free review.', true);
+      return setStatus('We couldn\'t make out the text in this file. The image may be too blurry or dark. Please upload the original Word or PDF file, paste your CV text below, or send it to us on WhatsApp for a free review.', true);
     }
     setStatus('');
     const lines = text.split(/\n+/).map(l => l.trim()).filter(Boolean);
@@ -149,6 +190,7 @@
     const estPages = pages || Math.max(1, Math.round(words / 450));
     if (words < 180) bad.push({ t: 'Your CV is too short', d: `Only about ${words} words. Add more detail on what you did and achieved in each role.` });
     else if (words < 300) { score += 5; warn.push({ t: 'Your CV is a little short', d: `About ${words} words. Add a line or two of results under each job.` }); }
+    else if (words <= 1000 && estPages > 2) { score += 7; warn.push({ t: `Try to fit it on 2 pages`, d: `Your CV runs to ${estPages} pages. Tighten the layout or trim older roles so it fits on two.` }); }
     else if (words <= 1000) { score += 10; good.push({ t: 'Good length', d: `About ${words} words, roughly ${estPages} page${estPages > 1 ? 's' : ''}. One to two pages is ideal.` }); }
     else if (words <= 1300) { score += 5; warn.push({ t: 'Your CV is getting long', d: `About ${words} words. Try to keep it to two pages by cutting older or less relevant details.` }); }
     else bad.push({ t: 'Your CV is too long', d: `About ${words} words. Recruiters skim, so cut it down to two pages and focus on your last 10 years.` });
