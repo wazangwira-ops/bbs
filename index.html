@@ -51,7 +51,8 @@ header.scrolled{background:rgba(18,6,46,.82);backdrop-filter:blur(14px);border-c
 .logo-img{height:36px;width:auto}
 .logo small{display:block;font-family:Inter;font-weight:500;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:2px}
 .nav-links{display:flex;gap:32px;list-style:none;font-size:.95rem;color:var(--muted)}
-.nav-links a{transition:color .2s}
+.nav-links a{transition:color .2s;white-space:nowrap}
+@media (max-width:1180px){.nav-links{gap:22px;font-size:.9rem}}
 .nav-links a:hover{color:#fff}
 .nav-cta{display:flex;gap:12px;align-items:center}
 .menu-btn{display:none;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer}
@@ -227,6 +228,67 @@ section{padding:110px 0}
 .plans-note b{font-family:Montserrat;font-size:1.05rem}
 .plans-note span{color:var(--muted);font-size:.9rem}
 
+/* CV CHECK */
+.cvc{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:start}
+.cvc-in{padding:32px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(170deg,var(--ink-2),rgba(30,11,75,.4))}
+.drop{display:grid;place-items:center;text-align:center;gap:8px;padding:40px 20px;border:2px dashed rgba(211,17,191,.55);border-radius:18px;background:rgba(211,17,191,.06);cursor:pointer;transition:background .2s,border-color .2s;color:var(--text);font-size:1rem}
+.drop:hover,.drop.over{background:rgba(211,17,191,.14);border-color:var(--brand-2)}
+.drop svg{width:44px;height:44px;color:var(--brand-2)}
+.drop b{font-family:Montserrat;font-size:1.1rem}
+.drop u{color:var(--brand-2)}
+.drop span{color:var(--muted);font-size:.82rem}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.link-btn{background:none;border:0;color:var(--muted);font:inherit;font-size:.88rem;text-decoration:underline;cursor:pointer;margin-top:14px}
+.link-btn:hover{color:#fff}
+#cvPasteBox{margin-top:12px;display:grid;gap:12px}
+#cvPasteBox[hidden]{display:none}
+#cvPasteBox textarea{min-height:160px}
+#cvPasteBox .btn{justify-content:center}
+.cvc-status{margin-top:14px;font-size:.9rem;color:var(--brand-2);min-height:1em}
+.cvc-status.err{color:#ff8fa3}
+.cvc-status:empty{margin:0}
+.cvc-what{list-style:none;margin-top:22px;display:grid;gap:9px;font-size:.9rem;color:var(--muted)}
+.cvc-what li{display:flex;gap:10px;align-items:flex-start}
+.cvc-what svg{flex:none;width:17px;height:17px;color:var(--brand-2);margin-top:3px}
+.cvc-safe{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:10px;font-size:.82rem;color:var(--muted)}
+.cvc-safe svg{flex:none;width:18px;height:18px;color:#3ddc97}
+.cvc-out{padding:32px;border-radius:var(--radius);border:1px solid var(--line);background:rgba(255,255,255,.02);min-height:100%}
+.cvc-empty{display:grid;place-items:center;text-align:center;gap:10px;min-height:360px;color:var(--muted)}
+.cvc-empty .big{font-family:Montserrat;font-weight:800;font-size:3.4rem;line-height:1;background:linear-gradient(180deg,rgba(255,111,216,.9),rgba(255,111,216,.15));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cvc-empty b{font-family:Montserrat;color:var(--text);font-size:1.1rem}
+.cvr-top{display:flex;gap:24px;align-items:center;margin-bottom:22px}
+.ring{position:relative;width:120px;height:120px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+.ring .trk{stroke:rgba(255,255,255,.08)}
+.ring .val{stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.ring > div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font-family:Montserrat;font-size:2.2rem;font-weight:800;line-height:1}
+.ring small{color:var(--muted);font-size:.8rem}
+.band{font-family:Montserrat;font-weight:800;font-size:1.5rem}
+.cvr-top p{color:var(--muted);font-size:.95rem;margin-top:4px}
+.cvr-top .fn{display:block;color:var(--muted);font-size:.78rem;opacity:.7;margin-top:6px;word-break:break-all}
+.cvr-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:26px}
+.cvr-stats div{padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);text-align:center}
+.cvr-stats b{display:block;font-family:Montserrat;font-size:1.3rem}
+.cvr-stats span{color:var(--muted);font-size:.74rem;line-height:1.3;display:block}
+.cvc-out h4{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:22px 0 12px}
+.cvr-list{list-style:none;display:grid;gap:10px}
+.cvr-list li{padding:14px 16px 14px 46px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);position:relative}
+.cvr-list li::before{position:absolute;left:14px;top:13px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800;color:#12062e}
+.cvr-list li.bad::before{content:"!";background:#ff5c7a}
+.cvr-list li.warn::before{content:"i";background:#ffb547}
+.cvr-list li.good::before{content:"✓";background:#3ddc97}
+.cvr-list b{display:block;font-size:.95rem;margin-bottom:2px}
+.cvr-list span{color:var(--muted);font-size:.87rem}
+.cvr-cta{margin-top:26px;padding:22px;border-radius:18px;background:linear-gradient(120deg,#d311bf,#8e0f9e 60%,#1e0b4b);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.cvr-cta b{display:block;font-family:Montserrat;font-size:1.1rem}
+.cvr-cta span{font-size:.88rem;color:rgba(255,255,255,.85)}
+.cvr-cta .btn{background:#fff;color:var(--brand);box-shadow:none}
+.cvr-again{display:block;margin:18px auto 0;background:none;border:0;color:var(--muted);font:inherit;font-size:.88rem;text-decoration:underline;cursor:pointer}
+@media (max-width:1000px){.cvc{grid-template-columns:1fr}.cvc-empty{min-height:220px}}
+@media (max-width:620px){.cvc-in,.cvc-out{padding:20px}.cvr-stats{grid-template-columns:repeat(2,1fr)}.cvr-top{flex-direction:column;text-align:center}}
+
 /* FAQ */
 .faq{max-width:820px;margin:0 auto}
 details{border-bottom:1px solid var(--line);padding:22px 0}
@@ -294,7 +356,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
   .foot{grid-template-columns:1fr 1fr}
   .cta{padding:50px 34px}
 }
-@media (max-width:820px){
+@media (max-width:1000px){
   .nav-links,.nav-cta .btn{display:none}
   .menu-btn{display:grid;place-items:center}
   .nav-links.open{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;background:rgba(18,6,46,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:10px 24px 24px}
@@ -328,6 +390,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
       <li><a href="#work">Our Work</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#pricing">Packages</a></li>
+      <li><a href="#cvSection">Free CV Check</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -639,6 +702,43 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
   </div>
 </section>
 
+<!-- CV CHECK -->
+<section id="cvSection" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Free CV check</span><h2>Is your CV <span class="grad">ready</span> for the job you want?</h2></div>
+      <p>Upload your CV and get an instant score with clear tips to improve it. It's free and takes seconds.</p>
+    </div>
+    <div class="cvc reveal">
+      <div class="cvc-in">
+        <label class="drop" id="cvDrop">
+          <input type="file" id="cvFile" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3-3 3 3"/></svg>
+          <b>Drop your CV here</b>
+          <div>or <u>choose a file</u></div>
+          <span>PDF or Word (.docx), up to 5 MB</span>
+        </label>
+        <button type="button" class="link-btn" id="cvPasteToggle">No file? Paste your CV text instead</button>
+        <div id="cvPasteBox" hidden>
+          <textarea id="cvText" aria-label="Your CV text" placeholder="Paste the full text of your CV here…"></textarea>
+          <button type="button" class="btn btn-primary" id="cvPasteGo">Check my CV</button>
+        </div>
+        <div class="cvc-status" id="cvStatus" role="status"></div>
+        <ul class="cvc-what">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Contact details and the key sections employers look for</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Length, action words and results with numbers</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Personal details you should remove</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Overused phrases and common spelling mistakes</li>
+        </ul>
+        <div class="cvc-safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Your CV stays private. It is checked on your own device and is never uploaded or stored.</span></div>
+      </div>
+      <div class="cvc-out" id="cvOut" aria-live="polite">
+        <div class="cvc-empty"><div class="big">?/100</div><b>Your score will appear here</b><span>Upload your CV to see what's working and what to fix first.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- FAQ -->
 <section id="faq" style="padding-top:0">
   <div class="wrap">
@@ -648,6 +748,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
     <div class="faq reveal">
       <details open><summary>Is there a minimum contract for social media management?<span class="pm">+</span></summary><p>Yes. All our social media packages run on a contract with a minimum commitment of 3 months. That gives your content enough time to build momentum and show results.</p></details>
       <details><summary>Do you work with individuals as well as businesses?<span class="pm">+</span></summary><p>Yes. We offer personal branding for professionals, plus CV writing, cover letters and other documents for job seekers.</p></details>
+      <details><summary>Is the free CV check safe to use?<span class="pm">+</span></summary><p>Yes. Your CV is read and checked on your own phone or computer. It is never uploaded to us or stored anywhere. If you'd like us to rewrite it, tap "Get my CV rewritten" and send it to us on WhatsApp.</p></details>
       <details><summary>Can you handle printing as well as design?<span class="pm">+</span></summary><p>Yes. We do large format printing, including billboards, banners, signage, vehicle branding and custom prints, from design through to the finished product.</p></details>
       <details><summary>What does your General Supply Division provide?<span class="pm">+</span></summary><p>We are a registered general supplier of office equipment and stationery, industrial and construction supplies, medical equipment, IT and electronics, and security and cleaning supplies. Contact us with your requirements for a quotation.</p></details>
       <details><summary>Where are you located?<span class="pm">+</span></summary><p>Our head office is in Room 4, 4th Floor, Findeco House, Cairo Road, Lusaka, Zambia. We work with clients across Zambia.</p></details>
@@ -684,6 +785,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
             <option>Graphic Design</option>
             <option>Web Design</option>
             <option>Writing &amp; Content Creation</option>
+            <option>CV Writing &amp; Cover Letter</option>
             <option>General Supply</option>
             <option>Not sure yet</option>
           </select></label>
@@ -705,12 +807,12 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
         <a href="#" class="logo"><img class="logo-img" src="assets/bbs-icon.png" alt="BBS logo"><span>Brandwise<small>Where Innovation Meets Delivery</small></span></a>
         <p>BrandWise Business Solutions Limited. Branding, marketing, writing and general supply from Lusaka, Zambia.</p>
         <div class="socials">
-          <a href="#" aria-label="Facebook: Brandwise Business Solutions"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6c0-.9.6-1 1-1h3V1h-4c-4 0-5 3-5 5v2H6v4h3v11h5V12h3.5l.5-4z"/></svg></a>
-          <a href="#" aria-label="LinkedIn: Brandwise Business Solutions"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
+          <a href="https://www.facebook.com/355231227668212" target="_blank" rel="noopener" aria-label="Facebook: Brandwise Business Solutions"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6c0-.9.6-1 1-1h3V1h-4c-4 0-5 3-5 5v2H6v4h3v11h5V12h3.5l.5-4z"/></svg></a>
+          <a href="https://www.linkedin.com/company/78457467/" target="_blank" rel="noopener" aria-label="LinkedIn: Brandwise Business Solutions"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
           <a href="https://wa.me/260979192773" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
         </div>
       </div>
-      <div><h4>Services</h4><ul><li><a href="#services">Branding &amp; Marketing</a></li><li><a href="#pricing">Social Media</a></li><li><a href="#services">Printing &amp; Design</a></li><li><a href="#services">Web Design</a></li><li><a href="#services">Writing</a></li><li><a href="#services">General Supply</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="#services">Branding &amp; Marketing</a></li><li><a href="#pricing">Social Media</a></li><li><a href="#services">Printing &amp; Design</a></li><li><a href="#services">Web Design</a></li><li><a href="#services">Writing</a></li><li><a href="#cvSection">Free CV Check</a></li><li><a href="#services">General Supply</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="#about">About us</a></li><li><a href="#pricing">Packages</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div><h4>Get in touch</h4><ul><li><a href="tel:+260979192773">+260 979 192 773</a></li><li><a href="mailto:brandwisebuisnesssolutions@gmail.com">brandwisebuisnesssolutions@gmail.com</a></li><li>Room 4, 4th Floor, Findeco House, Cairo Road, Lusaka</li></ul></div>
     </div>
@@ -788,5 +890,6 @@ document.getElementById('contactForm').addEventListener('submit', e => {
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
 });
 </script>
+<script src="assets/cv-check.js" defer></script>
 </body>
 </html>
