@@ -375,6 +375,20 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
   .float-chip{display:none}
   .logo{font-size:1.05rem}
 }
+
+/* testimonials */
+.tm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.tm-card{position:relative;margin:0;padding:30px 28px 26px;border-radius:22px;background:linear-gradient(160deg,rgba(42,18,99,.85),rgba(18,6,46,.9));border:1px solid rgba(211,17,191,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 60px -35px rgba(211,17,191,.55);overflow:hidden;display:flex;flex-direction:column;gap:16px;transition:transform .35s,border-color .35s}
+.tm-card::before{content:"";position:absolute;width:180%;height:120px;left:-40%;top:38%;border:1px solid rgba(255,255,255,.10);border-radius:50%;transform:rotate(-12deg);pointer-events:none}
+.tm-card::after{content:"\201C";position:absolute;right:22px;top:4px;font:700 6rem/1 Montserrat,sans-serif;color:rgba(211,17,191,.18);pointer-events:none}
+.tm-card:hover{transform:translateY(-6px);border-color:rgba(211,17,191,.6)}
+.tm-spark{position:absolute;width:16px;height:16px;fill:#fff;opacity:.75;right:30%;top:18px}
+.tm-chip{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:99px;background:rgba(211,17,191,.15);color:#f39be6;border:1px solid rgba(211,17,191,.35)}
+.tm-stars{display:flex;gap:4px}.tm-stars svg{width:17px;height:17px;fill:#d311bf}
+.tm-card blockquote{margin:0;font-size:1rem;line-height:1.7;color:rgba(255,255,255,.88);flex:1;position:relative}
+.tm-card figcaption{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08)}
+.tm-av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 .9rem Montserrat,sans-serif;color:#fff;background:linear-gradient(135deg,#d311bf,#5b1fa8)}
+.tm-card b{display:block;font-family:Montserrat,sans-serif;font-size:.98rem}.tm-card small{display:block;color:rgba(255,255,255,.55);font-size:.82rem}
 </style>
 </head>
 <body>
@@ -391,6 +405,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
       <li><a href="#about">About</a></li>
       <li><a href="#pricing">Packages</a></li>
       <li><a href="#cvSection">Free CV Check</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -554,7 +569,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
       <figure class="shot" data-cat="luckybuy" tabindex="0"><img loading="lazy" src="assets/work/luckybuy-1.jpg" alt="LuckyBuy: Win 1,000 laptop giveaways"><figcaption>LuckyBuy</figcaption></figure>
       <figure class="shot" data-cat="reco" tabindex="0"><img loading="lazy" src="assets/work/reco-5.jpg" alt="Reco Refrigeration: One name to keep it cold"><figcaption>Reco Refrigeration</figcaption></figure>
       <figure class="shot" data-cat="beta" tabindex="0"><img loading="lazy" src="assets/work/beta-4.jpg" alt="Beta Feeds: Let's get ready for the week"><figcaption>Beta Feeds</figcaption></figure>
-      <figure class="shot" data-cat="more" tabindex="0"><img loading="lazy" src="assets/work/nails-2.jpg" alt="Gacious Nails: Happy New Week"><figcaption>Gacious Nails</figcaption></figure>
+      <figure class="shot" data-cat="more" tabindex="0"><img loading="lazy" src="assets/work/nails-2.jpg" alt="Gracious Nails: Happy New Week"><figcaption>Gracious Nails</figcaption></figure>
       <figure class="shot" data-cat="luckybuy" tabindex="0"><img loading="lazy" src="assets/work/luckybuy-2.jpg" alt="LuckyBuy: The Weekend Pack"><figcaption>LuckyBuy</figcaption></figure>
       <figure class="shot" data-cat="reco" tabindex="0"><img loading="lazy" src="assets/work/reco-1.jpg" alt="Reco Refrigeration: Customers buy with their eyes first"><figcaption>Reco Refrigeration</figcaption></figure>
       <figure class="shot" data-cat="beta" tabindex="0"><img loading="lazy" src="assets/work/beta-7.jpg" alt="Beta Feeds: The king of the finishing stage"><figcaption>Beta Feeds</figcaption></figure>
@@ -577,7 +592,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
       <figure class="shot" data-cat="bbs" tabindex="0"><img loading="lazy" src="assets/work/bbs-3.jpg" alt="BrandWise CV campaign: Qualified. Overlooked."><figcaption>BrandWise · CV writing campaign</figcaption></figure>
       <figure class="shot" data-cat="beta" tabindex="0"><img loading="lazy" src="assets/work/beta-6.jpg" alt="Beta Feeds: From our mill to your farm"><figcaption>Beta Feeds</figcaption></figure>
       <figure class="shot" data-cat="luckybuy" tabindex="0"><img loading="lazy" src="assets/work/luckybuy-7.jpg" alt="LuckyBuy: Win a shopping voucher"><figcaption>LuckyBuy</figcaption></figure>
-      <figure class="shot" data-cat="more" tabindex="0"><img loading="lazy" src="assets/work/nails-1.jpg" alt="Gacious Nails: Reasons to book a nail appointment"><figcaption>Gacious Nails</figcaption></figure>
+      <figure class="shot" data-cat="more" tabindex="0"><img loading="lazy" src="assets/work/nails-1.jpg" alt="Gracious Nails: Reasons to book a nail appointment"><figcaption>Gracious Nails</figcaption></figure>
       <figure class="shot" data-cat="bbs" tabindex="0"><img loading="lazy" src="assets/work/bbs-5.jpg" alt="BrandWise #DesignedForAttention: Dominate attention"><figcaption>BrandWise · #DesignedForAttention</figcaption></figure>
       <figure class="shot" data-cat="bbs" tabindex="0"><img loading="lazy" src="assets/work/bbs-6.jpg" alt="BrandWise BEHOLD campaign: Attention isn't given. It's taken."><figcaption>BrandWise · BEHOLD campaign</figcaption></figure>
       <figure class="shot" data-cat="reco" tabindex="0"><img loading="lazy" src="assets/work/reco-6.jpg" alt="Reco Refrigeration: Where cold is born"><figcaption>Reco Refrigeration</figcaption></figure>
@@ -795,6 +810,73 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
   </div>
 </section>
 
+<!-- ================= TESTIMONIALS ================= -->
+<section id="testimonials" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal" style="justify-content:center;text-align:center">
+      <div style="margin:0 auto"><span class="eyebrow">Client testimonials</span><h2>In our clients' <span class="grad">own words.</span></h2></div>
+    </div>
+    <div class="tm-grid">
+      <figure class="tm-card reveal">
+        <svg class="tm-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.3 5.7 11.4 12 12-6.3.6-11.4 5.7-12 12-.6-6.3-5.7-11.4-12-12C6.3 11.4 11.4 6.3 12 0z"/></svg>
+        <span class="tm-chip">CV writing</span>
+        <div class="tm-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div>
+        <blockquote>I had my experience in my head but struggled to put it on paper. BBS helped me organise my work history and make my skills clear, so I now have a CV that feels neat, confident and easy for an employer to follow.</blockquote>
+        <figcaption><span class="tm-av">CM</span><span><b>Chanda Mulabanya</b><small>CV writing client</small></span></figcaption>
+      </figure>
+      <figure class="tm-card reveal">
+        <svg class="tm-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.3 5.7 11.4 12 12-6.3.6-11.4 5.7-12 12-.6-6.3-5.7-11.4-12-12C6.3 11.4 11.4 6.3 12 0z"/></svg>
+        <span class="tm-chip">CV writing</span>
+        <div class="tm-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div>
+        <blockquote>The questions they asked helped me remember the parts of my work that matter. My CV now reads clearly, and the wording sounds like me while still presenting my experience in a professional way.</blockquote>
+        <figcaption><span class="tm-av">NM</span><span><b>Nsofwa Mukosa</b><small>CV writing client</small></span></figcaption>
+      </figure>
+      <figure class="tm-card reveal">
+        <svg class="tm-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.3 5.7 11.4 12 12-6.3.6-11.4 5.7-12 12-.6-6.3-5.7-11.4-12-12C6.3 11.4 11.4 6.3 12 0z"/></svg>
+        <span class="tm-chip">Church administration system</span>
+        <div class="tm-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div>
+        <blockquote>BBS listened to how we handle church work and built a system that helps us follow up visitors, keep membership records and prepare service reports. Being able to use it on a phone makes it practical for our team.</blockquote>
+        <figcaption><span class="tm-av">BA</span><span><b>Bishop A.F Ngwira</b><small>Evangel Assembly</small></span></figcaption>
+      </figure>
+      <figure class="tm-card reveal">
+        <svg class="tm-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.3 5.7 11.4 12 12-6.3.6-11.4 5.7-12 12-.6-6.3-5.7-11.4-12-12C6.3 11.4 11.4 6.3 12 0z"/></svg>
+        <span class="tm-chip">Social media management</span>
+        <div class="tm-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div>
+        <blockquote>Our pages now show the nail designs and services we actually offer, with posts that are clear and inviting. BBS has helped us keep our salon visible online and share updates without making the content feel forced.</blockquote>
+        <figcaption><span class="tm-av">GN</span><span><b>Gracious Nails</b><small>Nail salon</small></span></figcaption>
+      </figure>
+      <figure class="tm-card reveal">
+        <svg class="tm-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.3 5.7 11.4 12 12-6.3.6-11.4 5.7-12 12-.6-6.3-5.7-11.4-12-12C6.3 11.4 11.4 6.3 12 0z"/></svg>
+        <span class="tm-chip">Social media management</span>
+        <div class="tm-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div>
+        <blockquote>BBS helps us share school activities and important updates in a way parents can understand quickly. The posts give families a better look at life at our school and help us keep our page active.</blockquote>
+        <figcaption><span class="tm-av">IP</span><span><b>Indomade Private School</b><small>Private school</small></span></figcaption>
+      </figure>
+      <figure class="tm-card reveal">
+        <svg class="tm-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.3 5.7 11.4 12 12-6.3.6-11.4 5.7-12 12-.6-6.3-5.7-11.4-12-12C6.3 11.4 11.4 6.3 12 0z"/></svg>
+        <span class="tm-chip">Social media management</span>
+        <div class="tm-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div>
+        <blockquote>It is easier to explain our refrigeration work when the posts show the services clearly. BBS has helped us present our work online and speak to customers in both Lusaka and Kitwe with consistent updates.</blockquote>
+        <figcaption><span class="tm-av">RR</span><span><b>Reco Refrigeration</b><small>Refrigeration company</small></span></figcaption>
+      </figure>
+      <figure class="tm-card reveal">
+        <svg class="tm-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.3 5.7 11.4 12 12-6.3.6-11.4 5.7-12 12-.6-6.3-5.7-11.4-12-12C6.3 11.4 11.4 6.3 12 0z"/></svg>
+        <span class="tm-chip">Social media management</span>
+        <div class="tm-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div>
+        <blockquote>The content makes it easier for customers to see the animal feeds we supply and understand what our business does. BBS keeps our social pages organised and gives us useful posts to share with our farming community.</blockquote>
+        <figcaption><span class="tm-av">BF</span><span><b>Beta Feeds</b><small>Animal feeds supplier</small></span></figcaption>
+      </figure>
+      <figure class="tm-card reveal">
+        <svg class="tm-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.3 5.7 11.4 12 12-6.3.6-11.4 5.7-12 12-.6-6.3-5.7-11.4-12-12C6.3 11.4 11.4 6.3 12 0z"/></svg>
+        <span class="tm-chip">Social media flyers</span>
+        <div class="tm-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div>
+        <blockquote>The flyers make our training announcements easier to read, with the course details and key information arranged clearly. BBS has given us designs we can share online that look professional and suit the work we do.</blockquote>
+        <figcaption><span class="tm-av">ST</span><span><b>Splendid Trainers Zambia</b><small>Corporate training firm</small></span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- FAQ -->
 <section id="faq" style="padding-top:0">
   <div class="wrap">
@@ -868,7 +950,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
         </div>
       </div>
       <div><h4>Services</h4><ul><li><a href="#services">Branding &amp; Marketing</a></li><li><a href="#pricing">Social Media</a></li><li><a href="#services">Printing &amp; Design</a></li><li><a href="#services">Web Design</a></li><li><a href="#services">Writing</a></li><li><a href="#cvSection">Free CV Check</a></li><li><a href="#services">General Supply</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="#about">About us</a></li><li><a href="#pricing">Packages</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#about">About us</a></li><li><a href="#pricing">Packages</a></li><li><a href="#testimonials">Testimonials</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div><h4>Get in touch</h4><ul><li><a href="tel:+260979192773">+260 979 192 773</a></li><li><a href="mailto:brandwisebuisnesssolutions@gmail.com">brandwisebuisnesssolutions@gmail.com</a></li></ul></div>
     </div>
     <div class="legal"><span>© <span id="yr"></span> BrandWise Business Solutions Limited. All rights reserved.</span><span><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="#top">Back to top ↑</a></span></div>
