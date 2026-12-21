@@ -227,6 +227,24 @@ section{padding:110px 0}
 .plans-note{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:22px;padding:22px 28px;border-radius:var(--radius);border:1px dashed rgba(211,17,191,.5);background:rgba(211,17,191,.07)}
 .plans-note b{font-family:Montserrat;font-size:1.05rem}
 .plans-note span{color:var(--muted);font-size:.9rem}
+.plans-4{grid-template-columns:repeat(4,1fr)}
+.plans-4 .plan{padding:32px 24px}
+.plans-4 .plan .price{font-size:2.1rem}
+.plan .spec{display:flex;flex-wrap:wrap;gap:6px;margin:-10px 0 20px}
+.plan .spec span{font-size:.76rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.web-extras{display:grid;grid-template-columns:1.1fr 1.1fr 1fr;gap:18px;margin-top:22px}
+.web-extras>div{padding:24px 26px;border-radius:var(--radius);border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.web-extras h4{font-family:Montserrat;font-size:1.02rem;margin-bottom:12px}
+.web-extras dl{display:grid;grid-template-columns:1fr auto;gap:8px 14px;font-size:.88rem}
+.web-extras dt{color:var(--muted)}
+.web-extras dd{font-weight:700;text-align:right;white-space:nowrap}
+.web-extras p{color:var(--muted);font-size:.86rem;margin-top:8px}
+.catalogue-cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;margin-top:40px;padding:26px 30px;border-radius:var(--radius);background:linear-gradient(120deg,#d311bf,#5a138f)}
+.catalogue-cta b{font-family:Montserrat;font-size:1.2rem;display:block}
+.catalogue-cta span{opacity:.85;font-size:.92rem}
+.catalogue-cta .btn{background:#fff;color:#1e0b4b}
+@media (max-width:1180px){.plans-4{grid-template-columns:repeat(2,1fr)}.web-extras{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.plans-4,.web-extras{grid-template-columns:1fr}}
 .blink{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center;margin-top:40px;padding:40px;border-radius:var(--radius);border:1px solid rgba(211,17,191,.45);background:linear-gradient(160deg,rgba(61,15,110,.55),rgba(255,255,255,.02))}
 .blink h3{font-size:1.6rem;margin:10px 0 6px}
 .blink .desc{color:var(--muted);font-size:.95rem;margin-bottom:22px;max-width:60ch}
@@ -798,6 +816,90 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
       <span>All social media packages run on a contract, with a minimum commitment of 3 months.</span>
     </div>
 
+    <!-- WEBSITE PACKAGES -->
+    <div class="sec-head reveal" id="websites" style="margin-top:80px">
+      <div><span class="eyebrow">Website packages</span><h2>A website that <span class="grad">works</span> for your business.</h2></div>
+      <p>One-off prices in kwacha. Every site is built for phones first, has WhatsApp and an enquiry form built in, and is handed over in your name.</p>
+    </div>
+    <div class="plans plans-4">
+      <div class="plan reveal">
+        <h3>Starter</h3><p class="desc">A clean one-page site for a new business, stall or consultant.</p>
+        <div class="price">K3,500<small> one-off</small></div>
+        <div class="spec"><span>1 page</span><span>7–10 working days</span><span>2 revision rounds</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Who you are, what you offer and how to reach you</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Enquiry form and WhatsApp button</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Basic SEO, Google Search Console and Analytics</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Contact details, map and social links</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Launch and full login handover</li>
+        </ul>
+        <a href="#contact" data-service="Website – Starter (K3,500)" class="btn btn-ghost pick">Choose Starter</a>
+      </div>
+      <div class="plan pop reveal">
+        <span class="badge">MOST POPULAR</span>
+        <h3>Business</h3><p class="desc">For companies that want to look established and be found on Google.</p>
+        <div class="price">K7,000<small> one-off</small></div>
+        <div class="spec"><span>5 pages</span><span>2–3 weeks</span><span>3 revision rounds</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Everything in Starter</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Home, About, Services, Gallery or Menu, Contact</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Custom design in your brand, not a template</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>On-page SEO for every page</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Content updates on request</li>
+        </ul>
+        <a href="#contact" data-service="Website – Business (K7,000)" class="btn btn-primary pick">Choose Business</a>
+      </div>
+      <div class="plan reveal">
+        <h3>Store</h3><p class="desc">Sell online and take mobile money payments.</p>
+        <div class="price">K16,500<small> one-off</small></div>
+        <div class="spec"><span>Up to 30 products</span><span>4–6 weeks</span><span>3 revision rounds</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Shop, product pages, cart and checkout</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>MTN MoMo and Airtel Money through a Zambian payment gateway*</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>A simple order list for you</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Help applying for the gateway</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Handover session</li>
+        </ul>
+        <a href="#contact" data-service="Website – Store (K16,500)" class="btn btn-ghost pick">Choose Store</a>
+      </div>
+      <div class="plan reveal">
+        <h3>Custom</h3><p class="desc">Web apps and portals that a normal site can't handle.</p>
+        <div class="price"><small>from </small>K25,000</div>
+        <div class="spec"><span>Quoted scope</span><span>6+ weeks</span><span>Milestones</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Bookings, member logins and dashboards</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>School, church or clinic portals</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Written scope with a fixed or capped quote</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sign-off at each milestone</li>
+        </ul>
+        <a href="#contact" data-service="Website – Custom (from K25,000)" class="btn btn-ghost pick">Get a quote</a>
+      </div>
+    </div>
+    <div class="web-extras">
+      <div class="reveal">
+        <h4>Add-ons</h4>
+        <dl>
+          <dt>Domain and email setup</dt><dd>K500</dd>
+          <dt>Google Business Profile setup</dt><dd>K600</dd>
+          <dt>Copywriting</dt><dd>from K1,500</dd>
+          <dt>Extra page</dt><dd>K800</dd>
+          <dt>Logo and branding</dt><dd>from K1,250</dd>
+        </dl>
+      </div>
+      <div class="reveal">
+        <h4>Care plans</h4>
+        <dl>
+          <dt>Keep: updates, monthly backup check, uptime watch, 2 small edits a month</dt><dd>K2,500/yr</dd>
+          <dt>Keep Plus: everything in Keep, weekly backups, 5 small edits a month</dt><dd>K4,000/yr</dd>
+        </dl>
+        <p>Or pay monthly: K208 and K333.</p>
+      </div>
+      <div class="reveal">
+        <h4>Good to know</h4>
+        <p>Pay 50% to start and 50% before your site goes live. Custom builds can be paid 50/50 or 40/30/30. Domain, hosting and payment gateway fees are paid at cost, in your name. *Online payments depend on the gateway approving your business.</p>
+      </div>
+    </div>
+
     <!-- BBS LINK -->
     <div class="blink reveal" id="bbs-link">
       <div class="blink-info">
@@ -833,6 +935,11 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
           <div class="bp-qr"></div>
         </div>
       </div>
+    </div>
+
+    <div class="catalogue-cta reveal" id="catalogue">
+      <div><b>Download our Service Catalogue 2027</b><span>Every BBS package, price and term in one PDF, ready to save or share. 7 pages, about 1 MB.</span></div>
+      <a href="assets/BBS_Service_Catalogue_2027.pdf" download class="btn">Download PDF</a>
     </div>
   </div>
 </section>
@@ -984,6 +1091,10 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
             <option>Personal Branding (K1,000)</option>
             <option>BBS Link – once-off (K1,200)</option>
             <option>BBS Link – monthly (K200/month)</option>
+            <option>Website – Starter (K3,500)</option>
+            <option>Website – Business (K7,000)</option>
+            <option>Website – Store (K16,500)</option>
+            <option>Website – Custom (from K25,000)</option>
             <option>Large Format Printing</option>
             <option>Graphic Design</option>
             <option>Web Design</option>
