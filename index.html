@@ -227,6 +227,33 @@ section{padding:110px 0}
 .plans-note{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:22px;padding:22px 28px;border-radius:var(--radius);border:1px dashed rgba(211,17,191,.5);background:rgba(211,17,191,.07)}
 .plans-note b{font-family:Montserrat;font-size:1.05rem}
 .plans-note span{color:var(--muted);font-size:.9rem}
+.blink{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center;margin-top:40px;padding:40px;border-radius:var(--radius);border:1px solid rgba(211,17,191,.45);background:linear-gradient(160deg,rgba(61,15,110,.55),rgba(255,255,255,.02))}
+.blink h3{font-size:1.6rem;margin:10px 0 6px}
+.blink .desc{color:var(--muted);font-size:.95rem;margin-bottom:22px;max-width:60ch}
+.blink-prices{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.blink-prices>div{padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.blink-prices .price{font-family:Montserrat;font-size:1.9rem;font-weight:800;line-height:1;margin-bottom:8px}
+.blink-prices .price small{font-size:.85rem;font-weight:500;color:var(--muted);font-family:Inter}
+.blink-prices span{color:var(--muted);font-size:.85rem}
+.blink ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin-bottom:18px;font-size:.92rem}
+.blink li{display:flex;gap:10px;align-items:flex-start}
+.blink li svg{flex:none;width:18px;height:18px;color:var(--brand-2);margin-top:3px}
+.blink-fine{color:var(--muted);font-size:.84rem;margin-bottom:22px}
+.blink-cta{display:flex;flex-wrap:wrap;gap:12px}
+.blink-phone{justify-self:center;width:250px;padding:12px;border-radius:38px;background:#0b0420;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 60px -25px rgba(211,17,191,.55)}
+.bp-screen{border-radius:28px;background:#fff;color:#1e0b4b;padding:18px 14px;display:grid;gap:9px}
+.bp-head{display:flex;gap:10px;align-items:center;padding-bottom:10px;border-bottom:1px solid #eee}
+.bp-logo{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#d311bf,#1e0b4b)}
+.bp-screen b{display:block;font-size:.8rem}
+.bp-screen small{display:block;font-size:.66rem;color:#776d8f}
+.bp-item{display:flex;gap:9px;align-items:center}
+.bp-item i{flex:none;width:34px;height:34px;border-radius:8px;background:#f1e4f4}
+.bp-item div{flex:1}
+.bp-item em{font-style:normal;font-weight:700;font-size:.75rem;color:#d311bf}
+.bp-wa{margin-top:4px;text-align:center;padding:9px;border-radius:999px;background:#25d366;color:#fff;font-weight:700;font-size:.78rem}
+.bp-qr{justify-self:center;width:54px;height:54px;border-radius:6px;background:repeating-conic-gradient(#1e0b4b 0 25%,#fff 0 50%) 0 0/12px 12px;border:4px solid #fff;outline:1px solid #eee}
+@media (max-width:1000px){.blink{grid-template-columns:1fr;padding:28px}.blink-phone{order:-1}}
+@media (max-width:620px){.blink-prices,.blink ul{grid-template-columns:1fr}.blink h3{font-size:1.3rem}}
 
 /* CV CHECK */
 .cvc{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:start}
@@ -770,6 +797,43 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
       <div><b>Personal Branding Package: K1,000</b><br><span>For professionals who want to stand out online.</span></div>
       <span>All social media packages run on a contract, with a minimum commitment of 3 months.</span>
     </div>
+
+    <!-- BBS LINK -->
+    <div class="blink reveal" id="bbs-link">
+      <div class="blink-info">
+        <span class="eyebrow">New · BBS Link</span>
+        <h3>Your menu and business card, on one link.</h3>
+        <p class="desc">A mobile page your customers open from a QR code or a WhatsApp link. They see what you sell, your prices and your hours, then order or book with one tap. Made for restaurants, salons, shops and small businesses.</p>
+        <div class="blink-prices">
+          <div><div class="price">K1,200<small> once-off</small></div><span>Includes 12 months of hosting. Then K300 a year.</span></div>
+          <div><div class="price">K200<small> /month</small></div><span>3-month minimum. One small update every month.</span></div>
+        </div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Up to 12 items, each with a name, price and photo</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>WhatsApp order or booking button</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Your hours, area and a short about</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Links to your Facebook, Instagram and TikTok</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>QR code, plus a printable card for your counter</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Ready in 3 working days, with 1 round of changes</li>
+        </ul>
+        <p class="blink-fine">Ready to grow? Upgrade to a full website within 6 months and we credit K800 of what you paid. Extras: your own domain, more than 12 items, or a logo, quoted separately. The once-off price is paid in full before work starts.</p>
+        <div class="blink-cta">
+          <a href="#contact" data-service="BBS Link – once-off (K1,200)" class="btn btn-primary pick">Get BBS Link</a>
+          <a href="#contact" data-service="BBS Link – monthly (K200/month)" class="btn btn-ghost pick">Choose monthly</a>
+        </div>
+      </div>
+      <div class="blink-phone" aria-hidden="true">
+        <div class="bp-screen">
+          <div class="bp-head"><div class="bp-logo"></div><div><b>Your Business</b><small>Lusaka · Open 08:00–18:00</small></div></div>
+          <div class="bp-item"><i></i><div><b>Item one</b><small>Short description</small></div><em>K00</em></div>
+          <div class="bp-item"><i></i><div><b>Item two</b><small>Short description</small></div><em>K00</em></div>
+          <div class="bp-item"><i></i><div><b>Item three</b><small>Short description</small></div><em>K00</em></div>
+          <div class="bp-item"><i></i><div><b>Item four</b><small>Short description</small></div><em>K00</em></div>
+          <div class="bp-wa">Order on WhatsApp</div>
+          <div class="bp-qr"></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -918,6 +982,8 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
             <option>Social Media – 2 Platforms (K7,500)</option>
             <option>Social Media – Multiple Platforms (K10,000)</option>
             <option>Personal Branding (K1,000)</option>
+            <option>BBS Link – once-off (K1,200)</option>
+            <option>BBS Link – monthly (K200/month)</option>
             <option>Large Format Printing</option>
             <option>Graphic Design</option>
             <option>Web Design</option>
